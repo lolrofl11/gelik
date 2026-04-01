@@ -1686,7 +1686,7 @@ function initScrollReveal() {
       playIcon.textContent = '⏸';
       artwork.classList.add('spinning');
       if (window.innerWidth < 768) {
-        document.getElementById('song-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelector('.player-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
   });
