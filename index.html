@@ -543,6 +543,7 @@ section {
   padding: 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--purple) transparent;
+  overflow-x: hidden;
 }
 
 .lyrics-wrapper::-webkit-scrollbar { width: 3px; }
@@ -1173,7 +1174,7 @@ section {
       <div class="player-song-info">
         <!-- ЗМІНИТИ: Назва та виконавець -->
         <div class="player-song-title">Ангеліна</div>
-        <div class="player-song-artist">спеціально для тебе · AI × ♡</div>
+        <div class="player-song-artist">спеціально для тебе ♡</div>
       </div>
 
       <!-- ЗМІНИТИ: замінити src на шлях до аудіофайлу -->
@@ -1307,44 +1308,21 @@ section {
 
       <!-- ЗМІНИТИ: текст підказки -->
       <div class="captcha-prompt">
-        ✦ Виберіть <strong style="color:var(--gold)">всі зображення</strong> з дивами світу.<br>
-        <span style="font-size:0.9em; color: var(--text-dim);">Підказка: правильних відповідей більше, ніж здається 😉</span>
+        ✦ Виберіть <strong style="color:var(--gold)">всі зображення</strong> з 7 чудесами Стародавнього світу.<br>
+        <span style="font-size:0.9em; color: var(--text-dim);">Підказка: одне з них досі стоїть 😉</span>
       </div>
 
       <div id="captcha-form">
         <div class="captcha-grid" id="captcha-grid">
-          <!--
-            ТАЙЛИ КАПЧІ:
-            Клас "special" — для Ангеліни (обов'язкова відповідь)
-            data-correct="true" — правильний варіант
-            ЗМІНИТИ: іконки та підписи за бажанням
-          -->
-
-          <!-- Реальні чудеса світу (правильні) -->
-          <div class="captcha-tile" data-correct="true" data-id="wall">
-            <span class="tile-icon">🏯</span>
-            <span class="tile-label">Велика<br>Китайська стіна</span>
+          <!-- Правильні: 3 чуда Стародавнього світу -->
+          <div class="captcha-tile" data-correct="true" data-id="pyramid">
+            <span class="tile-icon">🔺</span>
+            <span class="tile-label">Піраміда<br>Хеопса</span>
           </div>
 
-          <div class="captcha-tile" data-correct="true" data-id="colosseum">
-            <span class="tile-icon">🏛️</span>
-            <span class="tile-label">Колізей</span>
-          </div>
-
-          <div class="captcha-tile" data-correct="true" data-id="machu">
-            <span class="tile-icon">🏔️</span>
-            <span class="tile-label">Мачу-Пікчу</span>
-          </div>
-
-          <!-- Неправильний варіант -->
-          <div class="captcha-tile" data-correct="false" data-id="pizza">
-            <span class="tile-icon">🍕</span>
-            <span class="tile-label">Піцца<br>(теж диво)</span>
-          </div>
-
-          <div class="captcha-tile" data-correct="true" data-id="tajmahal">
-            <span class="tile-icon">🕌</span>
-            <span class="tile-label">Тадж-Махал</span>
+          <div class="captcha-tile" data-correct="true" data-id="gardens">
+            <span class="tile-icon">🌿</span>
+            <span class="tile-label">Висячі сади<br>Семираміди</span>
           </div>
 
           <!-- Неправильний -->
@@ -1353,17 +1331,33 @@ section {
             <span class="tile-label">Кіт<br>(можливо диво)</span>
           </div>
 
-          <div class="captcha-tile" data-correct="true" data-id="chichen">
-            <span class="tile-icon">🗿</span>
-            <span class="tile-label">Чічен-Іца</span>
+          <!-- Неправильний -->
+          <div class="captcha-tile" data-correct="false" data-id="pizza">
+            <span class="tile-icon">🍕</span>
+            <span class="tile-label">Піцца<br>(теж диво)</span>
           </div>
 
-          <!-- АНГЕЛІНА — спеціальний тайл (правильний!) -->
-          <div class="captcha-tile special" data-correct="true" data-id="angelina">
-            <div class="tile-glow"></div>
-            <span class="tile-icon">✨</span>
-            <!-- ЗМІНИТИ: ім'я -->
-            <span class="tile-label" style="color: var(--gold-light); font-weight:600;">Ангеліна</span>
+          <div class="captcha-tile" data-correct="true" data-id="lighthouse">
+            <span class="tile-icon">🏮</span>
+            <span class="tile-label">Александрійський<br>маяк</span>
+          </div>
+
+          <!-- Неправильний -->
+          <div class="captcha-tile" data-correct="false" data-id="ufo">
+            <span class="tile-icon">🛸</span>
+            <span class="tile-label">НЛО<br>(хто знає...)</span>
+          </div>
+
+          <!-- Неправильний -->
+          <div class="captcha-tile" data-correct="false" data-id="rainbow">
+            <span class="tile-icon">🌈</span>
+            <span class="tile-label">Веселка<br>(природне диво)</span>
+          </div>
+
+          <!-- Неправильний -->
+          <div class="captcha-tile" data-correct="false" data-id="juice">
+            <span class="tile-icon">🧃</span>
+            <span class="tile-label">Сік<br>(теж непогано)</span>
           </div>
 
         </div>
@@ -1405,7 +1399,7 @@ section {
 
   <!-- ЗМІНИТИ: Підпис -->
   <div class="finale-signature" id="finale-sig">
-    — з любов'ю і магією, твій секретний шанувальник ✦
+    — з любов'ю, твої найбільші шанувальники ✦
   </div>
 
 </section>
@@ -1691,6 +1685,9 @@ function initScrollReveal() {
       isPlaying = true;
       playIcon.textContent = '⏸';
       artwork.classList.add('spinning');
+      if (window.innerWidth < 768) {
+        document.getElementById('song-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   });
 
@@ -1786,7 +1783,6 @@ function updateLyrics(currentTime) {
     // Перевірка: всі правильні вибрані, і немає неправильних
     const hasAllCorrect = correctIds.every(id => selectedIds.includes(id));
     const hasNoWrong = selectedIds.every(id => correctIds.includes(id));
-    const angelinaSelected = selectedIds.includes('angelina');
 
     attempts++;
 
@@ -1799,20 +1795,9 @@ function updateLyrics(currentTime) {
         <div class="result-text" style="color: var(--gold-light);">
           Найбільше диво — це ти
         </div>
-        <div class="result-sub">
-          ${angelinaSelected ? 'Ти правильно вибрала найважливіше диво цього всесвіту 🌌' : ''}
-        </div>
+        <div class="result-sub">Ти правильно вибрала всі дива цього всесвіту 🌌</div>
       `;
       launchCelebration();
-    } else if (!angelinaSelected && attempts >= 2) {
-      // Підказка: не вибрала Ангеліну
-      resultEl.className = 'captcha-result error show';
-      resultEl.innerHTML = `
-        <span class="result-icon">🌙</span>
-        <div class="result-text">Ти забула вибрати найголовніше...</div>
-        <div class="result-sub">Підказка: це те, що ти бачиш у дзеркалі щоранку ✨</div>
-      `;
-      setTimeout(() => { resultEl.className = 'captcha-result'; }, 3000);
     } else {
       resultEl.className = 'captcha-result error show';
       resultEl.innerHTML = `
